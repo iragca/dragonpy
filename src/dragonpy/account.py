@@ -57,9 +57,7 @@ class User:
         """
         stocks = []
         for account in self._accounts_with_metrics():
-            metrics = account.get("dxAccountMetrics", {}).get(  # ty: ignore[missing-union-attribute]
-                "metrics", []
-            )
+            metrics = account.get("dxAccountMetrics", {}).get("metrics", [])
             if not metrics:
                 continue
             for p in metrics[0]["positions"]:
