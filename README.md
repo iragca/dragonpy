@@ -19,16 +19,37 @@ You can install the package with your favorite Python package manager [pip](http
 
 # Usage
 
+Streamlined fetching of ticker data.
+
 ```python
-from dragonpy import DragonPy
+from dragonpy import DragonPy, Ticker
 
 dpy = DragonPy()
 
-ticker = "ABC"
+# Convenience wrapper (auto-detects stock vs fund by symbol)
+t = Ticker("BPI")
+meta = t.info
+history = t.history("1Y")  # returns bars (stock) or NAVPU series (fund)
+```
 
-# Fetch stock metadata
-profile = dpy.securities.get_stock_profile(ticker)
+More direct way of interacting with API but less streamlined.
 
-# Fetch price history
-data = dpy.dashboard.get_delayed_bars(ticker, candleType="1D")
+```python
+from dragonpy import DragonPy, Ticker
+
+dpy = DragonPy()
+# Service-style access
+profile = dpy.securities.get_stock_profile("BPI")  # stock profile
+bars = dpy.dashboard.get_delayed_bars("BPI", candleType="1D")  # delayed bars
+navpu = dpy.funds.get_fund_navpu("EQUITY_FUND_CODE", dateRange="1Y")
+```
+
+Authenticated access (TOTP) to your account.
+
+```python
+from dragonpy import User
+
+user = User(email="you@example.com", password="...", totp="123456")
+user.stocks
+user.funds
 ```
